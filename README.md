@@ -26,7 +26,7 @@ This cutting-edge application is built with:
 - **HTML5**: For structure (obviously)
 - **CSS3**: With gradients so beautiful they'll make your RTX 5090 weep
 - **Vanilla JavaScript**: No frameworks needed when you have pure quantum physics
-- **GitHub Pages**: Free hosting for free GPU downloads (it's free all the way down)
+- **Cloudflare Workers**: Free hosting for free GPU downloads (it's free all the way down)
 
 ## 🚀 Quick Start
 
@@ -36,10 +36,20 @@ This cutting-edge application is built with:
 git clone https://github.com/yaq1n0/downloadbettergpu.git
 ```
 
-2. Open `index.html` in your browser
+2. Open `public/index.html` in your browser
 3. Select your desired GPU
 4. Click download and watch the magic happen
 5. ~~Restart your computer~~ (this part actually doesn't work, sorry)
+
+## ☁️ Deploy
+
+The site is served as static assets by a Cloudflare Worker (`downloadbettergpu`), configured in `wrangler.jsonc`. Everything in `public/` is published as-is; there is no build step.
+
+```bash
+npx wrangler deploy
+```
+
+`downloadbettergpu.com` and `www.downloadbettergpu.com` are attached to the Worker as custom domains; `www` redirects to the main domain.
 
 ## 📊 Download Statistics
 
